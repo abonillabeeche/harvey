@@ -125,6 +125,11 @@ Portworx and Longhorn VMs side by side.
 | Tested with | Trident 26.06, ONTAP 9.16.1 | Portworx 3.7.1, Stork 26.4.2 | Longhorn 1.12.1 ↔ 1.13.0 (V1); V2 alpha, untested |
 | Docs | [docs/netapp.md](docs/netapp.md) | [docs/portworx.md](docs/portworx.md) | [docs/longhorn.md](docs/longhorn.md) |
 
+**Prototype: VM backup backend** (`vmbackup`). Harvester's built-in Restic/Kopia VM backups (SUSE Virtualization
+v1.10+) through a shared S3 bucket, for storage without replication (Ceph RBD, LVM) and for VMs whose disks sit on
+different storage. RPO is the backup interval and promotion is a full restore. Selected automatically for Ceph RBD
+and LVM; opt in per VM with `harvey.io/storage-backend: vmbackup`. See [docs/vmbackup.md](docs/vmbackup.md).
+
 Want to try one? [examples/](examples/) has a VM with three disks and the setup, config and commands for each
 backend. Not seeing your storage? A backend is one Python class. See [Write your own backend](#write-your-own-backend).
 

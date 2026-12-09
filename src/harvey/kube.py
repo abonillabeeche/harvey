@@ -59,8 +59,16 @@ GROUPS = {
     "lhbackingimage": ("apis/longhorn.io/v1beta2", "backingimages"),
     "clusternetwork": ("apis/network.harvesterhci.io/v1beta1", "clusternetworks"),
     "storageclass":   ("apis/storage.k8s.io/v1", "storageclasses"),
+    "setting":        ("apis/harvesterhci.io/v1beta1", "settings"),
+    "vmbackup":       ("apis/harvesterhci.io/v1beta1", "virtualmachinebackups"),
+    "vmrestore":      ("apis/harvesterhci.io/v1beta1", "virtualmachinerestores"),
+    "cronjob":        ("apis/batch/v1", "cronjobs"),
+    "serviceaccount": ("api/v1", "serviceaccounts"),
+    "clusterrole":    ("apis/rbac.authorization.k8s.io/v1", "clusterroles"),
+    "clusterrolebinding": ("apis/rbac.authorization.k8s.io/v1", "clusterrolebindings"),
 }
-CLUSTER_SCOPED = {"pv", "namespace", "clusternetwork", "storageclass", "schedulepolicy"}
+CLUSTER_SCOPED = {"pv", "namespace", "clusternetwork", "storageclass", "schedulepolicy", "setting", "clusterrole",
+                  "clusterrolebinding"}
 
 
 def path(kind: str, namespace: Optional[str] = None, name: Optional[str] = None) -> str:

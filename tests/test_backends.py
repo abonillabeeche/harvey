@@ -83,7 +83,8 @@ def test_registry_and_driver_mapping():
     assert backend_for_driver("csi.trident.netapp.io") == "netapp"
     assert backend_for_driver("pxd.portworx.com") == "portworx"
     assert backend_for_driver("driver.longhorn.io") == "longhorn"
-    assert backend_for_driver("rbd.csi.ceph.com") is None
+    assert backend_for_driver("rbd.csi.ceph.com") == "vmbackup"    # universal tier
+    assert backend_for_driver("csi.example.com") is None
 
 
 def test_detect_backend_from_pv_driver_and_annotation():
@@ -97,7 +98,7 @@ def test_detect_backend_from_pv_driver_and_annotation():
 
 
 def test_detect_backend_rejects_unsupported_and_mixed():
-    k = FakeKube("a", [("pvc", "demo", _pvc("r", "demo", "pv1")), ("pv", None, _pv("pv1", "rbd.csi.ceph.com")),
+    k = FakeKube("a", [("pvc", "demo", _pvc("r", "demo", "pv1")), ("pv", None, _pv("pv1", "csi.example.com")),
                        ("pvc", "demo", _pvc("d1", "demo", "pv2")), ("pv", None, _pv("pv2", "pxd.portworx.com")),
                        ("pvc", "demo", _pvc("d2", "demo", "pv3")), ("pv", None, _pv("pv3", "csi.trident.netapp.io"))])
     rep = Replicator({"a": k}, {}, log=lambda *_: None)

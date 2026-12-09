@@ -28,5 +28,7 @@ def backend_for_driver(driver: Optional[str]) -> Optional[str]:
 
 # built-in backends (import registers them)
 from . import longhorn, netapp, portworx  # noqa: E402,F401
+# universal tier last: native backends keep their drivers by default
+from . import vmbackup  # noqa: E402,F401
 
 __all__ = ["REGISTRY", "StorageBackend", "backend_for_driver", "register"]
